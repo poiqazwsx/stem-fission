@@ -13,11 +13,11 @@
 
 Stem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments. At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth stems (on average).
 
-| Model | Input | Stems | Total Parameters | Storage Needed | Peak VRAM |
+| Model | Input | Stems | Total Parameters | Storage Needed | Peak VRAM (`fp16` / `bf16`) |
 |---|---|---|---|---|---|
-| `v1-Large` (default) | Song | `vocals`, `drums`, `bass`, `other` | 1034M | 4.1 GB | ~4.1 GiB compiled / ~5.7 GiB eager (`bf16` / `fp16`); ~2.2 GiB with `--low-vram` |
-| `v1-Small` | Song | `vocals`, `drums`, `bass`, `other` | 444M | 1.8 GB | ~2.3 GiB compiled (`bf16`) / ~3.1 GiB eager (`fp16`) |
-| `dereverb-v1-Large` | Isolated vocals | `vocals`, `reverb` | 909M | 3.6 GB | ~3.9 GiB compiled (`bf16`) / ~5.1 GiB compiled (`fp16`) |
+| `v1-Large` (default) | Song | `vocals`, `drums`, `bass`, `other` | 1034M | 4.1 GB | ~4.1 GiB compiled / ~5.7 GiB eager; ~2.2 GiB with `--low-vram` |
+| `v1-Small` | Song | `vocals`, `drums`, `bass`, `other` | 444M | 1.8 GB | ~2.3 GiB compiled / ~3.1 GiB eager |
+| `dereverb-v1-Large` | Isolated vocals | `vocals`, `reverb` | 909M | 3.6 GB | ~3.9 GiB compiled |
 
 `v1-Large` is our highest quality model. `v1-Small` is our smaller model for on-device inference, and it runs around 40x faster than the large model. Use `v1-Small` when you need fast results, or when you need to run on consumer hardware.
 
