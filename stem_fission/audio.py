@@ -83,6 +83,11 @@ def save_wav(path: str | Path, waveform: Tensor, sample_rate: int) -> None:
         if samples:
             cpu_wave = waveform.detach().to("cpu", torch.float32)
             chunk = max(1, sample_rate)
+            buf = bytearray(frame_size * min(chunk, samples))
+            mv = memoryview(buf)
+            view = torch.frombuffer(buf, dtype=torch.float32)
             for start in range(0, samples, chunk):
                 end = min(start + chunk, samples)
-                file.write(cpu_wave[:, start:end].T.contiguous().numpy().tobytes())
+                n = (end - start) * channels
+                view[:n].copy_(cpu_wave[:, start:end].T.flatten())
+                file.write(mv[: 4 * n])

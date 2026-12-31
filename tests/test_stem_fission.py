@@ -261,6 +261,18 @@ class AudioTest(unittest.TestCase):
             save_wav(path, torch.zeros(2, 0), 44100)
             self.assertTrue(path.read_bytes().endswith(b"data" + bytes(4)))
 
+    def test_save_wav_streams_without_numpy(self) -> None:
+        waveform = torch.randn(2, 48000 + 123)
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(torch.Tensor, "numpy", side_effect=RuntimeError("Numpy is not available")),
+        ):
+            path = Path(directory) / "stem.wav"
+            save_wav(path, waveform, 48000)
+            loaded, sample_rate = load_audio(path)
+        self.assertEqual(sample_rate, 48000)
+        torch.testing.assert_close(loaded, waveform, rtol=0, atol=0)
+
 
 class CommandLineTest(unittest.TestCase):
     def setUp(self) -> None:
